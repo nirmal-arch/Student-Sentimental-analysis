@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+feedback_storage.json
+*.db
+venv/
+.vscode/

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American College - Teacher Feedback System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="box" id="loginBox">
+    <!-- Logo and College Info -->
+    <div style="text-align: center; margin-bottom: 25px;">
+        <img src="{{ url_for('static', filename='logo.jpeg') }}" alt="American College Logo" style="width: 80px; height: 80px; margin-bottom: 10px;">
+        <h1 style="color: #667eea; font-size: 26px; margin: 5px 0; font-weight: 700;">The American College</h1>
+        <p style="color: #666; font-size: 14px; margin: 0;">Madurai - Since 1881</p>
+        <p style="color: #764ba2; font-size: 16px; margin: 8px 0; font-weight: 600;">Teacher Feedback System</p>
+    </div>
+
+    <h2>Campus Login</h2>
+
+    <select id="campus">
+        <option value="">Select Campus</option>
+        <option value="MAIN-CAMPUS">MAIN-CAMPUS</option>
+        <option value="SAT-CAMPUS">SAT-CAMPUS</option>
+    </select>
+
+    <!-- Password field with eye icon -->
+    <div style="position: relative;">
+        <input type="password" id="password" placeholder="Enter Password" style="padding-right: 45px;">
+        <span onclick="togglePassword()" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; color: #667eea; user-select: none;">
+            👁️
+        </span>
+    </div>
+
+    <button type="button" onclick="login()">Login</button>
+
+    <p id="loginMsg"></p>
+
+    <!-- Footer -->
+    <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0; color: #666; font-size: 12px;">
+        <p style="margin: 3px 0;">© 2025 American College, Madurai</p>
+        <p style="margin: 3px 0;">Academic Year 2024-25</p>
+    </div>
+</div>
+
+<!-- FEEDBACK PAGE -->
+<div class="box hidden" id="feedbackBox">
+    <!-- Logo and College Info -->
+    <div style="text-align: center; margin-bottom: 25px;">
+        <img src="{{ url_for('static', filename='logo.jpeg') }}" alt="American College Logo" style="width: 70px; height: 70px; margin-bottom: 8px;">
+        <h1 style="color: #667eea; font-size: 22px; margin: 5px 0; font-weight: 700;">The American College</h1>
+    </div>
+
+    <h2>Teacher Feedback</h2>
+
+    <select id="department" onchange="loadTeachers()">
+        <option>Select Department</option>
+    </select>
+    <select id="teacher">
+        <option>Select Teacher</option>
+    </select>
+
+    <input type="text" id="studentName" placeholder="Enter Student Name">
+
+    <textarea id="comment" placeholder="Write feedback about the teacher"></textarea>
+
+    <div class="ratings">
+        <label><input type="radio" name="rate" value="Excellent"> Excellent</label>
+        <label><input type="radio" name="rate" value="Good"> Good</label>
+        <label><input type="radio" name="rate" value="Neutral"> Neutral</label>
+        <label><input type="radio" name="rate" value="Bad"> Bad</label>
+        <label><input type="radio" name="rate" value="Very Poor"> Very Poor</label>
+    </div>
+
+    <button onclick="submitFeedback()">Submit</button>
+    <button onclick="viewReport()">View Reports</button>
+    <button onclick="logout()">Sign Out</button>
+
+    <!-- Footer -->
+    <div style="text-align: center; margin-top: 25px; padding-top: 15px; border-top: 1px solid #e0e0e0; color: #666; font-size: 11px;">
+        <p style="margin: 3px 0;">© 2025 American College, Madurai</p>
+    </div>
+</div>
+
+<!-- REPORT PAGE -->
+<div class="box hidden" id="reportBox">
+    <!-- Logo and College Info -->
+    <div style="text-align: center; margin-bottom: 25px;">
+        <img src="{{ url_for('static', filename='logo.jpeg') }}" alt="American College Logo" style="width: 70px; height: 70px; margin-bottom: 8px;">
+        <h1 style="color: #667eea; font-size: 22px; margin: 5px 0; font-weight: 700;">The American College</h1>
+    </div>
+
+    <h2>Teacher Feedback Report</h2>
+
+    <select id="reportTeacher" onchange="loadTeacherReport()">
+        <option>Select Teacher</option>
+    </select>
+
+    <canvas id="reportChart"></canvas>
+
+    <h3>Student Feedback</h3>
+    <ul id="commentList"></ul>
+
+    <button onclick="back()">Back</button>
+
+    <!-- Footer -->
+    <div style="text-align: center; margin-top: 25px; padding-top: 15px; border-top: 1px solid #e0e0e0; color: #666; font-size: 11px;">
+        <p style="margin: 3px 0;">© 2025 American College, Madurai</p>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
