@@ -5,3 +5,4 @@ feedback_storage.json
 *.db
 venv/
 .vscode/
+*.csv
